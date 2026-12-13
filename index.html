@@ -30,13 +30,83 @@ h1{font-size:clamp(34px,5vw,58px);line-height:1.18;margin:14px 0}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px}
 h2{font-size:29px;margin:0}.sub{color:var(--muted);margin:5px 0 0}
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.cat{background:#fff;border:1px solid #e8e8e2;border-radius:14px;padding:20px;text-align:center;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.cat span.icon{display:block;font-size:28px;margin-bottom:2px}
-.cat img{width:76px;height:76px;object-fit:contain;border-radius:10px;background:#f7f8f5;padding:4px}
+.cat{background:#fff;border:1px solid #e8e8e2;border-radius:14px;padding:20px;text-align:center;font-weight:700}
+.cat span{display:block;font-size:28px;margin-bottom:7px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
 .tools input,.tools select{background:#fff;border:1px solid #ddd;border-radius:9px;padding:11px 13px;min-width:190px}
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .product{background:#fff;border:1px solid #e8e8e2;border-radius:15px;overflow:hidden;display:flex;flex-direction:column}
 .product img{width:100%;height:205px;object-fit:cover;background:#e9ece7}
 .product-body{padding:17px;display:flex;flex-direction:column;flex:1}
-.tag
+.tag{font-size:11px;color:#61765c;background:#edf2e9;padding:4px 8px;border-radius:20px;align-self:start}
+.product h3{margin:10px 0 5px;font-size:18px}.product p{margin:0;color:var(--muted);font-size:13px;min-height:42px}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:8px}
+.price{font-weight:800;font-size:18px}.product .btn{padding:9px 12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{background:#fff;border-radius:14px;padding:22px;border:1px solid #e8e8e2}
+.feature b{display:block;margin:8px 0}.feature span{font-size:25px}
+.cta{background:#e7ebdf;border-radius:18px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+footer{background:var(--ink);color:#fff;padding:35px 20px}
+.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.muted{color:#c5ccc5;font-size:13px}
+.cart-fab{position:fixed;bottom:20px;left:20px;z-index:8;box-shadow:0 8px 25px #0002}
+.cart-panel{position:fixed;inset:0 0 0 auto;width:min(390px,100%);background:white;z-index:10;box-shadow:-10px 0 35px #0002;padding:22px;transform:translateX(110%);transition:.25s;direction:inherit;overflow:auto}
+.cart-panel.open{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #eee}
+.cart-total{font-size:20px;font-weight:800;margin:22px 0}
+.close{border:0;background:#eee;border-radius:8px;padding:8px 12px;cursor:pointer}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:800px){.links{display:none}.hero-inner{grid-template-columns:1fr;padding:60px 20px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}.cta{display:block}}
+@media(max-width:520px){.products{grid-template-columns:1fr}.nav{padding:12px}.brand{font-size:13px}.hero-card{display:none}.wrap{padding:38px 16px}}
+</style>
+</head>
+<body>
+<div class="top" id="announcement">توصيل داخل سوريا فقط — الدفع عند الاستلام</div>
+<header><nav class="nav">
+<a class="brand" href="#"><div class="logo">CV</div><div>Clear View Security<small>SMART SECURITY SOLUTIONS</small></div></a>
+<div class="links"><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a><a href="#products" data-ar="المنتجات" data-en="Products">المنتجات</a><a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a><a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></div>
+<div class="actions"><button class="lang" id="langBtn">English</button><button class="btn dark" onclick="toggleCart()" id="cartTop">السلة (0)</button></div>
+</nav></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+<div><div class="eyebrow" data-ar="حلول مراقبة وأمان متكاملة" data-en="COMPLETE CCTV & SECURITY SOLUTIONS">حلول مراقبة وأمان متكاملة</div>
+<h1 data-ar="راقب بثقة. احمِ ما يهمك." data-en="See Clearly. Protect What Matters.">راقب بثقة. احمِ ما يهمك.</h1>
+<p data-ar="اكتشف كاميرات المراقبة وأنظمة التسجيل والحلول الذكية المناسبة لمنزلك أو عملك، مع دعم فني وخيارات تركيب." data-en="Discover surveillance cameras, recording systems and smart security solutions for your home or business, with technical support and installation options.">اكتشف كاميرات المراقبة وأنظمة التسجيل والحلول الذكية المناسبة لمنزلك أو عملك، مع دعم فني وخيارات تركيب.</p>
+<a class="btn" href="#products" data-ar="تسوّق المنتجات" data-en="Shop products">تسوّق المنتجات</a></div>
+<div class="hero-card"><strong data-ar="الأمان الذي تستحقه" data-en="Security You Deserve">الأمان الذي تستحقه</strong><ul><li data-ar="خيارات للمنازل والشركات" data-en="Solutions for homes and businesses">خيارات للمنازل والشركات</li><li data-ar="كاميرات IP وAnalog" data-en="IP and Analog cameras">كاميرات IP وAnalog</li><li data-ar="مساعدة في اختيار النظام المناسب" data-en="Help choosing the right system">مساعدة في اختيار النظام المناسب</li></ul></div>
+</div></section>
+<section class="wrap"><div class="section-head"><div><h2 data-ar="تسوّق حسب الفئة" data-en="Shop by category">تسوّق حسب الفئة</h2><p class="sub" data-ar="كل ما تحتاجه لبناء نظام مراقبة متكامل" data-en="Everything you need for a complete surveillance system">كل ما تحتاجه لبناء نظام مراقبة متكامل</p></div></div>
+<div class="categories">
+<div class="cat"><span>📷</span><span data-ar="كاميرات IP" data-en="IP Cameras">كاميرات IP</span></div><div class="cat"><span>🎥</span><span data-ar="كاميرات Analog" data-en="Analog Cameras">كاميرات Analog</span></div><div class="cat"><span>🖥️</span><span data-ar="أجهزة NVR / DVR" data-en="NVR / DVR">أجهزة NVR / DVR</span></div><div class="cat"><span>🔌</span><span data-ar="ملحقات وكابلات" data-en="Accessories & Cables">ملحقات وكابلات</span></div>
+</div></section>
+<section class="wrap" id="products"><div class="section-head"><div><h2 data-ar="منتجات مختارة" data-en="Featured products">منتجات مختارة</h2><p class="sub" data-ar="نماذج أولية — أضف منتجاتك وأسعارك الفعلية قبل الإطلاق" data-en="Sample listings — add your actual products and prices before launch">نماذج أولية — أضف منتجاتك وأسعارك الفعلية قبل الإطلاق</p></div></div>
+<div class="tools"><input id="search" placeholder="ابحث عن منتج..." aria-label="Search products"><select id="filter"><option value="all">كل الفئات</option><option value="ip">كاميرات IP</option><option value="analog">كاميرات Analog</option><option value="recorder">أجهزة التسجيل</option></select></div>
+<div class="products" id="productGrid"></div></section>
+<section class="wrap" id="services"><div class="section-head"><div><h2 data-ar="لماذا Clear View Security؟" data-en="Why Clear View Security?">لماذا Clear View Security؟</h2><p class="sub" data-ar="خدمة موثوقة من اختيار المنتج حتى ما بعد التركيب" data-en="Reliable support from product selection to after installation">خدمة موثوقة من اختيار المنتج حتى ما بعد التركيب</p></div></div>
+<div class="features"><div class="feature"><span>🛡️</span><b data-ar="حلول تناسب احتياجك" data-en="Solutions for your needs">حلول تناسب احتياجك</b><div class="sub" data-ar="نساعدك تختار النظام المناسب للمكان والميزانية." data-en="We help you choose the right system for your space and budget.">نساعدك تختار النظام المناسب للمكان والميزانية.</div></div><div class="feature"><span>🧰</span><b data-ar="تركيب ودعم فني" data-en="Installation & support">تركيب ودعم فني</b><div class="sub" data-ar="خيارات تركيب ومساعدة فنية حسب منطقتك." data-en="Installation options and technical help depending on your area.">خيارات تركيب ومساعدة فنية حسب منطقتك.</div></div><div class="feature"><span>📱</span><b data-ar="متابعة من الهاتف" data-en="Mobile monitoring">متابعة من الهاتف</b><div class="sub" data-ar="حلول تتيح لك متابعة كاميراتك عن بُعد." data-en="Solutions that let you view your cameras remotely.">حلول تتيح لك متابعة كاميراتك عن بُعد.</div></div></div></section>
+<section class="wrap" id="contact"><div class="cta"><div><h2 data-ar="بحاجة لمساعدة باختيار النظام؟" data-en="Need help choosing a system?">بحاجة لمساعدة باختيار النظام؟</h2><p class="sub" data-ar="تواصل معنا لنساعدك بتحديد الحل الأنسب." data-en="Contact us and we'll help you find the right solution.">تواصل معنا لنساعدك بتحديد الحل الأنسب.</p></div><a class="btn dark" href="https://wa.me/963930991208" target="_blank" rel="noopener" data-ar="اطلب عبر واتساب" data-en="Order on WhatsApp">اطلب عبر واتساب</a></div></section>
+</main>
+<footer><div class="foot"><div><b>Clear View Security</b><p class="muted" data-ar="الأمان الذي تستحقه.. بلمسة احترافية." data-en="The security you deserve, with a professional touch.">الأمان الذي تستحقه.. بلمسة احترافية.</p></div><div class="muted">© <span id="year"></span> Clear View Security</div><div class="muted" data-ar="أضف رقم واتساب وبيانات التواصل قبل النشر" data-en="Add your WhatsApp number and contact details before publishing">أضف رقم واتساب وبيانات التواصل قبل النشر</div></div></footer>
+<button class="btn dark cart-fab" onclick="toggleCart()" id="cartFloat">🛒 السلة (0)</button>
+<aside class="cart-panel" id="cartPanel"><div class="cart-head"><h2 data-ar="سلة التسوق" data-en="Shopping cart">سلة التسوق</h2><button class="close" onclick="toggleCart()">✕</button></div><div id="cartItems"></div><div class="cart-total" id="cartTotal">الإجمالي: 0</div><button class="btn" style="width:100%" onclick="checkout()" data-ar="إتمام الطلب عبر واتساب" data-en="Checkout via WhatsApp">إتمام الطلب عبر واتساب</button><p class="note" data-ar="هذه نسخة واجهة أولية؛ الدفع الإلكتروني والمخزون والطلبات تحتاج ربطاً بخدمة متجر واستضافة." data-en="This is an initial storefront; online payments, inventory and order management require an e-commerce backend and hosting.">هذه نسخة واجهة أولية؛ الدفع الإلكتروني والمخزون والطلبات تحتاج ربطاً بخدمة متجر واستضافة.</p></aside>
+<script>
+const products=[
+{id:1,cat:'ip',nameAr:'كاميرا IP خارجية 8MP',nameEn:'8MP Outdoor IP Camera',descAr:'دقة عالية، رؤية ليلية، مناسبة للمداخل والواجهات.',descEn:'High resolution and night vision for entrances and outdoor areas.',price:0,img:'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=80'},
+{id:2,cat:'ip',nameAr:'كاميرا IP داخلية',nameEn:'Indoor IP Camera',descAr:'مراقبة داخلية مع متابعة من الهاتف حسب الموديل.',descEn:'Indoor monitoring with mobile viewing, depending on model.',price:0,img:'https://images.unsplash.com/photo-1580983218765-f663bec07b37?auto=format&fit=crop&w=900&q=80'},
+{id:3,cat:'analog',nameAr:'كاميرا Analog خارجية',nameEn:'Outdoor Analog Camera',descAr:'خيار عملي لتحديث أو إنشاء أنظمة المراقبة التقليدية.',descEn:'A practical option for traditional CCTV systems.',price:0,img:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80'},
+{id:4,cat:'recorder',nameAr:'جهاز تسجيل NVR',nameEn:'NVR Recorder',descAr:'تسجيل وإدارة كاميرات IP وفق عدد القنوات المدعوم.',descEn:'Record and manage IP cameras according to supported channels.',price:0,img:'https://images.unsplash.com/photo-1551703599-6b3e8379aa8f?auto=format&fit=crop&w=900&q=80'},
+{id:5,cat:'recorder',nameAr:'جهاز تسجيل DVR',nameEn:'DVR Recorder',descAr:'إدارة وتسجيل كاميرات Analog المتوافقة.',descEn:'Manage and record compatible Analog cameras.',price:0,img:'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80'},
+{id:6,cat:'accessory',nameAr:'ملحقات وكابلات',nameEn:'Accessories & Cables',descAr:'مستلزمات تمديد وتركيب أنظمة المراقبة.',descEn:'Installation and cabling essentials for CCTV systems.',price:0,img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80'}
+];
+let lang='ar',cart=[];
+const $=id=>document.getElementById(id);
+function renderProducts(){let q=$('search').value.toLowerCase(),f=$('filter').value;let list=products.filter(p=>(f==='all'||p.cat===f)&&((p.nameAr+p.nameEn+p.descAr+p.descEn).toLowerCase().includes(q)));$('productGrid').innerHTML=list.map(p=>`<article class="product"><img src="${p.img}" alt="${lang==='ar'?p.nameAr:p.nameEn}"><div class="product-body"><span class="tag">${p.cat==='ip'?'IP':p.cat==='analog'?'Analog':p.cat==='recorder'?'NVR / DVR':'Accessories'}</span><h3>${lang==='ar'?p.nameAr:p.nameEn}</h3><p>${lang==='ar'?p.descAr:p.descEn}</p><div class="price-row"><span class="price">${lang==='ar'?'السعر عند الطلب':'Price on request'}</span><button class="btn" onclick="addCart(${p.id})">${lang==='ar'?'أضف للسلة':'Add to cart'}</button></div></div></article>`).join('')||'<p>لا توجد نتائج</p>'}
+function addCart(id){let p=products.find(x=>x.id===id),item=cart.find(x=>x.id===id);item?item.qty++:cart.push({...p,qty:1});updateCart()}
+function updateCart(){let n=cart.reduce((s,p)=>s+p.qty,0),label=lang==='ar'?`السلة (${n})`:`Cart (${n})`;$('cartTop').textContent=label;$('cartFloat').textContent='🛒 '+label;$('cartItems').innerHTML=cart.length?cart.map(p=>`<div class="cart-item"><div><b>${lang==='ar'?p.nameAr:p.nameEn}</b><div class="muted" style="color:#666">× ${p.qty}</div></div><button class="close" onclick="removeCart(${p.id})">حذف</button></div>`).join(''):(lang==='ar'?'السلة فارغة':'Your cart is empty');$('cartTotal').textContent=lang==='ar'?'الإجمالي: يُحدد عند تأكيد الطلب':'Total: confirmed with your order'}
+function removeCart(id){cart=cart.filter(p=>p.id!==id);updateCart()}
+function toggleCart(){$('cartPanel').classList.toggle('open')}
+function checkout(){if(!cart.length){alert(lang==='ar'?'السلة فارغة':'Your cart is empty');return}let lines=cart.map(p=>`${lang==='ar'?p.nameAr:p.nameEn} x${p.qty}`).join('%0A');window.open('https://wa.me/963930991208?text='+encodeURIComponent((lang==='ar'?'مرحباً، أريد طلب:%0A':'Hello, I would like to order:%0A')+lines),'_blank')}
+function setLang(){lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('langBtn').textContent=lang==='ar'?'English':'العربية';document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=el.dataset[lang]);$('announcement').textContent=lang==='ar'?'توصيل داخل سوريا فقط — الدفع عند الاستلام':'Delivery within Syria only — cash on delivery';$('search').placeholder=lang==='ar'?'ابحث عن منتج...':'Search products...';$('filter').options[0].text=lang==='ar'?'كل الفئات':'All categories';$('filter').options[1].text=lang==='ar'?'كاميرات IP':'IP Cameras';$('filter').options[2].text=lang==='ar'?'كاميرات Analog':'Analog Cameras';$('filter').options[3].text=lang==='ar'?'أجهزة التسجيل':'Recorders';renderProducts();updateCart()}
+$('langBtn').addEventListener('click',setLang);$('search').addEventListener('input',renderProducts);$('filter').addEventListener('change',renderProducts);$('year').textContent=new Date().getFullYear();renderProducts();updateCart();
+</script>
+</body></html>
